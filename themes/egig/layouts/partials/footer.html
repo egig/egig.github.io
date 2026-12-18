@@ -1,20 +1,22 @@
-<a href="javascript:void(0)" id="theme-toggle">Dark mode</a>
 <span>© {{ now.Year }} {{ .Site.Title }}</span>
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
 <script>
-(function() {
-  var toggle = document.getElementById('theme-toggle');
-  var root = document.documentElement;
-  function updateLabel() {
-    var current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    toggle.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  function current() {
+    return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
-  updateLabel();
-  toggle.addEventListener('click', function() {
-    var current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var next = current === 'dark' ? 'light' : 'dark';
+  function label() {
+    var dark = current() === 'dark';
+    btn.textContent = dark ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', dark);
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateLabel();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
   });
+  label();
 })();
 </script>

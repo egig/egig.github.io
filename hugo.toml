@@ -3,7 +3,7 @@ baseURL = "https://egig.github.io/"
 
 theme = "egig"
 
-title = "Egi Gundari"
+title = "egig.github.io"
 author = "egig"
 locale = "en-US"
 

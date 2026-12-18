@@ -24,10 +24,11 @@
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     {{- partial "header.html" . -}}
   </header>
-  <main>
+  <main id="main">
     {{- block "main" . }}{{- end }}
   </main>
   <footer>
